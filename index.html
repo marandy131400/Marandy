@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dater Kekinian - Dompet Rayon Viscose Premium</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>✨ Dater Kekinian</h1>
+            </div>
+            <div class="nav-center">
+                <input type="text" id="searchInput" class="search-box" placeholder="Cari dater...">
+                <button id="searchBtn" class="search-btn">🔍</button>
+            </div>
+            <div class="nav-right">
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+                <button id="cartBtn" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Daster Rayon Viscose Premium</h2>
+            <p>Koleksi terbaru dompet modern yang sedang viral untuk anak muda. Kualitas premium dengan desain trendy!</p>
+            <button id="shopBtn" class="cta-btn">Belanja Sekarang</button>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <h3>Filter Produk</h3>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Warna:</label>
+                    <select id="colorFilter">
+                        <option value="">Semua Warna</option>
+                        <option value="hitam">Hitam</option>
+                        <option value="putih">Putih</option>
+                        <option value="merah">Merah</option>
+                        <option value="biru">Biru</option>
+                        <option value="hijau">Hijau</option>
+                        <option value="kuning">Kuning</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Harga:</label>
+                    <select id="priceFilter">
+                        <option value="">Semua Harga</option>
+                        <option value="0-50000">Rp 0 - Rp 50.000</option>
+                        <option value="50000-100000">Rp 50.000 - Rp 100.000</option>
+                        <option value="100000-150000">Rp 100.000 - Rp 150.000</option>
+                        <option value="150000">Rp 150.000+</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Ukuran:</label>
+                    <select id="sizeFilter">
+                        <option value="">Semua Ukuran</option>
+                        <option value="small">Kecil (S)</option>
+                        <option value="medium">Sedang (M)</option>
+                        <option value="large">Besar (L)</option>
+                    </select>
+                </div>
+                <button id="clearFilterBtn" class="clear-filter-btn">🔄 Reset Filter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2>Koleksi Dater Premium Kami</h2>
+            <div id="productGrid" class="product-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal (Detail + Review) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image-section">
+                    <img id="modalMainImage" src="" alt="Product Image">
+                    <div class="modal-thumbnail-section">
+                        <img id="thumb1" src="" alt="Thumbnail" class="thumbnail" onclick="changeImage(this.src)">
+                        <img id="thumb2" src="" alt="Thumbnail" class="thumbnail" onclick="changeImage(this.src)">
+                        <img id="thumb3" src="" alt="Thumbnail" class="thumbnail" onclick="changeImage(this.src)">
+                    </div>
+                    <button id="zoomBtn" class="zoom-btn">🔍 Perbesar</button>
+                </div>
+                <div class="modal-info-section">
+                    <h2 id="modalProductName"></h2>
+                    <div class="rating">
+                        <span id="modalRating"></span>
+                        <span id="modalReviewCount"></span>
+                    </div>
+                    <p id="modalDescription"></p>
+                    
+                    <!-- Quantity & Size Selection -->
+                    <div class="purchase-options">
+                        <div class="size-selector">
+                            <label>Ukuran:</label>
+                            <select id="sizeSelect">
+                                <option value="">Pilih Ukuran</option>
+                                <option value="small">Kecil (S)</option>
+                                <option value="medium">Sedang (M)</option>
+                                <option value="large">Besar (L)</option>
+                            </select>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Jumlah:</label>
+                            <button id="decreaseQty">-</button>
+                            <input type="number" id="quantityInput" value="1" min="1">
+                            <button id="increaseQty">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Tiered Pricing -->
+                    <div class="pricing-section">
+                        <p id="modalPrice"></p>
+                        <div class="tiered-pricing">
+                            <h4>💰 Harga Grosir:</h4>
+                            <ul id="tieredPrices"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="purchase-buttons">
+                        <button id="addToCartBtn" class="btn-primary">🛒 Tambah ke Keranjang</button>
+                        <button id="buyNowBtn" class="btn-secondary">⚡ Beli Sekarang</button>
+                        <button id="whatsappBtn" class="btn-whatsapp">💬 Pesan via WhatsApp</button>
+                    </div>
+
+                    <!-- Size Chart -->
+                    <div class="size-chart-section">
+                        <button id="sizeChartBtn" class="size-chart-btn">📏 Lihat Panduan Ukuran</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <h3>💬 Review Pelanggan</h3>
+                <div id="reviewsList" class="reviews-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Chart Modal -->
+    <div id="sizeChartModal" class="modal">
+        <div class="modal-content size-chart-modal-content">
+            <span class="close-size-chart">&times;</span>
+            <h2>📏 Panduan Ukuran Dater</h2>
+            <div class="size-chart-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ukuran</th>
+                            <th>Panjang (cm)</th>
+                            <th>Lebar (cm)</th>
+                            <th>Tinggi (cm)</th>
+                            <th>Kapasitas</th>
+                            <th>Rekomendasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Kecil (S)</strong></td>
+                            <td>15</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>600ml</td>
+                            <td>Dompet, kunci, kartu</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sedang (M)</strong></td>
+                            <td>20</td>
+                            <td>10</td>
+                            <td>15</td>
+                            <td>1000ml</td>
+                            <td>Ponsel, dompet, aksesoris</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Besar (L)</strong></td>
+                            <td>25</td>
+                            <td>12</td>
+                            <td>18</td>
+                            <td>1500ml</td>
+                            <td>Laptop kecil, buku, barang pribadi</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="size-tips">
+                <h4>💡 Tips Memilih Ukuran:</h4>
+                <ul>
+                    <li>✓ Untuk pembawa uang kertas & kartu: Pilih ukuran Kecil (S)</li>
+                    <li>✓ Untuk keperluan sehari-hari: Pilih ukuran Sedang (M)</li>
+                    <li>✓ Untuk tas tangan: Pilih ukuran Besar (L)</li>
+                    <li>✓ Bahan rayon viscose premium yang digunakan sangat ringan & elastis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zoom Modal -->
+    <div id="zoomModal" class="modal">
+        <div class="modal-content zoom-modal-content">
+            <span class="close-zoom">&times;</span>
+            <img id="zoomImage" src="" alt="Zoomed Image">
+            <div class="zoom-controls">
+                <button id="zoomIn">➕ Perbesar</button>
+                <button id="zoomOut">➖ Perkecil</button>
+                <button id="zoomReset">🔄 Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-cart">&times;</span>
+            <h2>🛒 Keranjang Belanja</h2>
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart">Keranjang Anda kosong</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Ongkir Estimasi:</span>
+                    <span id="shipping">Rp 0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">Rp 0</span>
+                </div>
+            </div>
+            <div class="checkout-options">
+                <button id="checkoutBtn" class="btn-primary">💳 Checkout</button>
+                <button id="whatsappCheckoutBtn" class="btn-whatsapp">💬 Order via WhatsApp</button>
+                <button id="codCheckoutBtn" class="btn-secondary">🚚 Pembayaran di Tempat (COD)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal-content">
+            <span class="close-checkout">&times;</span>
+            <h2>💳 Form Checkout</h2>
+            <form id="checkoutForm">
+                <h3>Informasi Pengiriman</h3>
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap:</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">No. Telepon:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap:</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="city">Kota/Kabupaten:</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="postal">Kode Pos:</label>
+                    <input type="text" id="postal" required>
+                </div>
+
+                <h3>Metode Pembayaran</h3>
+                <div class="payment-methods">
+                    <label>
+                        <input type="radio" name="payment" value="transfer" required> Transfer Bank (BCA, Mandiri, BNI)
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="ewallet"> E-Wallet (GCash, Dana, OVO, GoPay)
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="cod"> Bayar di Tempat (COD)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan Pesanan (opsional):</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+
+                <div id="paymentLink" style="display:none;" class="payment-link">
+                    <p>Silakan klik tombol di bawah untuk melanjutkan pembayaran:</p>
+                    <button type="button" id="paymentBtn" class="btn-primary">Lanjut ke Pembayaran</button>
+                </div>
+
+                <button type="submit" class="btn-primary">✓ Konfirmasi Pesanan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tentang Kami</h4>
+                    <p>Kami menjual dater kekinian berkualitas premium dengan bahan rayon viscose terbaik untuk anak muda Indonesia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hubungi Kami</h4>
+                    <p>📱 WhatsApp: <a href="https://wa.me/6282277773053" target="_blank">082277773053</a></p>
+                    <p>📧 Email: dater.kekinian@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Jam Operasional</h4>
+                    <p>Senin - Minggu: 08:00 - 22:00 WIB</p>
+                    <p>Respon cepat via WhatsApp 24 jam</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dater Kekinian. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
